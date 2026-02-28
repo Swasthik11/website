@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="InUnity — Empowering India's next billion through community-centric innovation clusters."/>
+  <title>InUnity — Empowering India's Innovation Clusters</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="icon" href="/images/favicon.png" type="image/png"/>
+</head>
+<body>
+
+<!-- ═══════ TOAST CONTAINER ════════════════════ -->
+<div id="toast"></div>
+
+<!-- ═══════ NAVBAR ═════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <div class="logo-box">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      InUnity
+    </a>
+    <div class="nav-links">
+      <a href="#about">About Us</a>
+      <a href="#offerings">Offerings</a>
+      <a href="#cluster">Clusters</a>
+      <a href="#team">Team</a>
+      <a href="#inpulse">Inpulse</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-outline btn-sm">Schedule a Call</a>
+      <a href="#contact" class="btn btn-primary btn-sm">Partner Through CSR</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div id="mobile-menu">
+    <a href="#about">About Us</a>
+    <a href="#offerings">Offerings</a>
+    <a href="#cluster">Clusters</a>
+    <a href="#team">Team</a>
+    <a href="#inpulse">Inpulse</a>
+    <a href="#contact">Contact</a>
+    <div style="padding-top:16px;">
+      <a href="#contact" class="btn btn-primary btn-sm" style="display:inline-flex;">Partner Through CSR →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ════════════════════════════════ -->
+<section id="hero" class="grid-bg">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <!-- Pill badge -->
+    <span class="pill">
+      <span class="dot"></span>
+      Building 100 Regional Innovation Clusters
+      <span>→</span>
+    </span>
+
+    <h1 class="hero-h1">
+      <span class="grad">Empowering</span><br/>
+      India's Innovation<br/>
+      <span class="gray">Clusters</span>
+    </h1>
+
+    <p class="hero-sub">We partner with corporates, institutions, and communities to build <strong style="color:#fff">100 regional innovation clusters</strong> — transforming students into problem solvers and industries into catalysts of measurable change.</p>
+
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-primary">Partner Through CSR ↗</a>
+      <a href="#cluster" class="btn btn-outline">Explore Cluster Model →</a>
+    </div>
+
+    <!-- Visual -->
+    <div class="hero-visual">
+      <div class="hero-badge left">
+        <div class="b-num">30K+</div>
+        <div class="b-lbl">Students Impacted</div>
+      </div>
+      <div class="hero-visual-inner">
+        <!-- Network SVG injected by JS -->
+        <div id="hero-network" style="position:absolute;inset:0;"></div>
+        <!-- Center content -->
+        <div style="position:relative;z-index:1;text-align:center;">
+          <div style="width:72px;height:72px;background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.3);border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+            <svg style="width:36px;height:36px;stroke:#f97316;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <p style="color:rgba(255,255,255,.5);font-size:12px;letter-spacing:.15em;text-transform:uppercase;">Innovation Network Active</p>
+          <p style="color:#fff;font-size:22px;font-weight:800;margin-top:6px;">20+ Regions · 50+ Campuses</p>
+        </div>
+      </div>
+      <div class="hero-badge right">
+        <div class="b-num">120+</div>
+        <div class="b-lbl">Challenges Solved</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ MARQUEE ═════════════════════════════ -->
+<div class="marquee-section">
+  <p class="marquee-label">Our Partners & Network</p>
+  <div style="overflow:hidden;">
+    <div class="marquee-track">
+      <span class="marquee-item">MIT Manipal</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">NASSCOM</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Karnataka Govt</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Startup India</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">IIT Madras</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Infosys Foundation</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">NITI Aayog</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">TiE Mangalore</span><span class="marquee-sep">✦</span>
+      <!-- Duplicate for infinite loop -->
+      <span class="marquee-item">MIT Manipal</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">NASSCOM</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Karnataka Govt</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Startup India</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">IIT Madras</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Infosys Foundation</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">NITI Aayog</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">TiE Mangalore</span><span class="marquee-sep">✦</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ STATS ════════════════════════════════ -->
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-title fade-up">
+      <span class="pill">Innovation With Impact</span>
+      <h2>Building India from the <span class="gray">Ground Up</span></h2>
+      <p>We unlock entrepreneurial intent in every student — enabling 1,000 social innovations that redefine how India develops.</p>
+    </div>
+    <!-- Stats loaded dynamically from MongoDB -->
+    <div id="stats-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px;">
+      <!-- Skeleton loaders -->
+      <div class="stat-card" style="opacity:.3;animation:pulse 1.5s infinite;"><div class="num">—</div><div class="lbl">Loading…</div></div>
+      <div class="stat-card" style="opacity:.3;animation:pulse 1.5s infinite .1s;"><div class="num">—</div><div class="lbl">Loading…</div></div>
+      <div class="stat-card" style="opacity:.3;animation:pulse 1.5s infinite .2s;"><div class="num">—</div><div class="lbl">Loading…</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ OFFERINGS ════════════════════════════ -->
+<section id="offerings" class="section section--black grid-bg">
+  <div class="container">
+    <div class="section-title fade-up">
+      <span class="pill">Our Offerings</span>
+      <h2>Three Pillars Driving <span class="gray">India's Innovation</span></h2>
+      <p>Innovation is not taught — it is built through ecosystems connecting students, institutions, industries, and CSR partners.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;">
+
+      <!-- Pillar 1 -->
+      <a href="#cluster" class="card fade-up" style="padding:36px;display:block;text-decoration:none;">
+        <div class="icon-box" style="margin-bottom:24px;">
+          <svg viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/></svg>
+        </div>
+        <div style="font-size:11px;color:#F97316;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;">01 / Cluster Innovation Model</div>
+        <h3 style="font-size:20px;margin-bottom:12px;">Regional Innovation Ecosystems</h3>
+        <p style="color:#6B7280;font-size:14px;line-height:1.7;margin-bottom:24px;">A regional framework bringing together students, institutions, MSMEs, and industries to solve community challenges through structured innovation cycles.</p>
+        <span style="color:#F97316;font-size:14px;font-weight:600;">Learn More ↗</span>
+      </a>
+
+      <!-- Pillar 2 -->
+      <a href="#about" class="card fade-up" style="padding:36px;display:block;text-decoration:none;">
+        <div class="icon-box" style="margin-bottom:24px;">
+          <svg viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        </div>
+        <div style="font-size:11px;color:#F97316;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;">02 / Institutional Programs</div>
+        <h3 style="font-size:20px;margin-bottom:12px;">Transforming Campuses</h3>
+        <p style="color:#6B7280;font-size:14px;line-height:1.7;margin-bottom:24px;">Transforming institutions into innovation hubs through mindset development, design thinking programs, skill-building frameworks, and real-world problem-solving.</p>
+        <span style="color:#F97316;font-size:14px;font-weight:600;">Learn More ↗</span>
+      </a>
+
+      <!-- Pillar 3 -->
+      <a href="#inpulse" class="card fade-up" style="padding:36px;display:block;text-decoration:none;">
+        <div class="icon-box" style="margin-bottom:24px;">
+          <svg viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <div style="font-size:11px;color:#F97316;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;">03 / Inpulse</div>
+        <h3 style="font-size:20px;margin-bottom:12px;">Intelligence Layer</h3>
+        <p style="color:#6B7280;font-size:14px;line-height:1.7;margin-bottom:24px;">The data-driven intelligence platform powering innovation ecosystems through AI skill mapping, assessment intelligence, and measurable outcomes tracking.</p>
+        <span style="color:#F97316;font-size:14px;font-weight:600;">Learn More ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CLUSTER INNOVATION ══════════════════ -->
+<section id="cluster" class="section section--dark">
+  <div class="container">
+    <div class="section-title fade-up">
+      <span class="pill">Cluster Innovation Model</span>
+      <h2>Building 100 Regional <span class="gray">Innovation Clusters</span></h2>
+      <p>InUnity's Cluster Innovation Model unlocks entrepreneurial potential at the regional level, enabling institutions and industries to drive scalable impact.</p>
+    </div>
+
+    <!-- 3-layer framework -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:64px;" class="fade-up">
+      <div>
+        <h3 style="font-size:24px;margin-bottom:24px;">The 3-Layer Framework</h3>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;gap:16px;align-items:flex-start;background:#111;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px;">
+            <div style="width:36px;height:36px;background:#F97316;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;">1</div>
+            <div><h4 style="font-size:15px;margin-bottom:4px;">Institutions as Regional Anchors</h4><p style="color:#6B7280;font-size:13px;line-height:1.6;">Host innovation labs, structured student programs, and ecosystem collaborations.</p></div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;background:#111;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px;">
+            <div style="width:36px;height:36px;background:#F97316;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;">2</div>
+            <div><h4 style="font-size:15px;margin-bottom:4px;">Students as Changemakers</h4><p style="color:#6B7280;font-size:13px;line-height:1.6;">Trained in design thinking, systems thinking, and MVP development to solve local challenges.</p></div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;background:#111;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px;">
+            <div style="width:36px;height:36px;background:#F97316;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;">3</div>
+            <div><h4 style="font-size:15px;margin-bottom:4px;">Industries & CSR as Enablers</h4><p style="color:#6B7280;font-size:13px;line-height:1.6;">Provide funding, mentorship, live challenges, and strategic guidance.</p></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:28px;">
+          <a href="#contact" class="btn btn-primary">Adopt a Region</a>
+          <a href="#contact" class="btn btn-outline">Collaborate With Us</a>
+        </div>
+      </div>
+
+      <!-- CSR Alignment table -->
+      <div>
+        <h3 style="font-size:24px;margin-bottom:24px;">Why Join the Movement</h3>
+        <div class="csr-table">
+          <div class="csr-row" style="background:rgba(249,115,22,.03);">
+            <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#6B7280;">Partner Type</span>
+            <span></span>
+            <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#6B7280;">Key Benefits</span>
+          </div>
+          <div class="csr-row"><span class="from">🏫 Institutions</span><span class="arrow">→</span><span class="to">Regional innovation hub branding</span></div>
+          <div class="csr-row"><span class="from">🏢 CSR / Corporates</span><span class="arrow">→</span><span class="to">Measurable, trackable regional impact</span></div>
+          <div class="csr-row"><span class="from">🏭 Industries</span><span class="arrow">→</span><span class="to">Access innovation & emerging local talent</span></div>
+          <div class="csr-row"><span class="from">🚀 Accelerators</span><span class="arrow">→</span><span class="to">Pipeline of purpose-driven startups</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cluster cards from DB -->
+    <h3 style="font-size:24px;margin-bottom:28px;">Active Regions</h3>
+    <div id="cluster-grid" class="cluster-grid">
+      <!-- Loaded dynamically -->
+      <div class="card" style="height:240px;opacity:.3;animation:pulse 1.5s infinite;"></div>
+      <div class="card" style="height:240px;opacity:.3;animation:pulse 1.5s infinite .1s;"></div>
+      <div class="card" style="height:240px;opacity:.3;animation:pulse 1.5s infinite .2s;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CSR / IMPACT ══════════════════════ -->
+<section class="section section--black">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;">
+      <div class="fade-up">
+        <span class="pill">Why Corporates Choose InUnity</span>
+        <h2 style="margin:20px 0;">Your CSR Goals, <span style="color:#4B5563;">Our Outcomes</span></h2>
+        <p style="color:#6B7280;line-height:1.8;margin-bottom:32px;">InUnity bridges intent and impact — from classrooms to communities. Every partnership is tracked, measurable, and transparent.</p>
+        <a href="#contact" class="btn btn-primary">Start a Partnership →</a>
+      </div>
+
+      <!-- Testimonial pull-quote -->
+      <div class="fade-up">
+        <div style="background:linear-gradient(135deg,rgba(249,115,22,.1),rgba(17,17,17,1));border:1px solid rgba(249,115,22,.25);border-radius:24px;padding:48px;position:relative;">
+          <div style="font-size:72px;color:rgba(249,115,22,.2);font-family:Georgia,serif;line-height:1;margin-bottom:16px;">"</div>
+          <blockquote style="font-size:22px;font-weight:600;color:#fff;line-height:1.5;margin-bottom:28px;">InUnity bridges intent and impact — from classrooms to communities.</blockquote>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div style="width:44px;height:44px;background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#F97316;font-weight:700;">C</div>
+            <div>
+              <p style="font-size:14px;font-weight:600;color:#fff;">CSR Partner</p>
+              <p style="font-size:12px;color:#6B7280;">Corporate Partner, India</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ INPULSE ══════════════════════════════ -->
+<section id="inpulse" class="section section--dark">
+  <div class="container">
+    <div class="section-title fade-up">
+      <span class="pill">Inpulse Platform</span>
+      <h2>Data-Driven Innovation <span class="gray">Intelligence</span></h2>
+      <p>Inpulse enables institutions and corporates to visualize skill development, innovation outcomes, and placement pathways through a unified analytics dashboard.</p>
+    </div>
+
+    <!-- Feature cards -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;margin-bottom:40px;">
+      <div class="card fade-up" style="padding:28px;">
+        <div class="icon-box" style="margin-bottom:20px;"><svg viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></div>
+        <h4 style="font-size:16px;margin-bottom:8px;">Skill–Will Mapping</h4>
+        <p style="color:#6B7280;font-size:13px;line-height:1.6;">AI-powered profiling to understand student mindset, strengths, and growth trajectory.</p>
+      </div>
+      <div class="card fade-up" style="padding:28px;">
+        <div class="icon-box" style="margin-bottom:20px;"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg></div>
+        <h4 style="font-size:16px;margin-bottom:8px;">Assessment Intelligence</h4>
+        <p style="color:#6B7280;font-size:13px;line-height:1.6;">Track knowledge, aptitude, behavioral growth, and innovation competencies over time.</p>
+      </div>
+      <div class="card fade-up" style="padding:28px;">
+        <div class="icon-box" style="margin-bottom:20px;"><svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+        <h4 style="font-size:16px;margin-bottom:8px;">Placement Engine</h4>
+        <p style="color:#6B7280;font-size:13px;line-height:1.6;">Matches student innovation profiles with industry roles and entrepreneurship pathways.</p>
+      </div>
+      <div class="card fade-up" style="padding:28px;">
+        <div class="icon-box" style="margin-bottom:20px;"><svg viewBox="0 0 24 24"><path d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div>
+        <h4 style="font-size:16px;margin-bottom:8px;">Analytics & Reporting</h4>
+        <p style="color:#6B7280;font-size:13px;line-height:1.6;">Transparent, measurable CSR and institutional impact tracking in real time.</p>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard-card fade-up">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <h3 style="font-size:18px;">Institutional Impact Dashboard</h3>
+        <span style="display:flex;align-items:center;gap:6px;font-size:12px;color:#22C55E;font-weight:600;">
+          <span style="width:8px;height:8px;background:#22C55E;border-radius:50%;animation:pulse 1.5s infinite;display:inline-block;"></span>
+          Live Metrics
+        </span>
+      </div>
+      <div class="dash-metrics">
+        <div class="dash-metric"><div class="dm-num">150+</div><div class="dm-lbl">Innovation Projects</div></div>
+        <div class="dash-metric"><div class="dm-num">↑68%</div><div class="dm-lbl">Skill Growth</div></div>
+        <div class="dash-metric"><div class="dm-num">24</div><div class="dm-lbl">Startup Pipelines</div></div>
+        <div class="dash-metric"><div class="dm-num">87%</div><div class="dm-lbl">Placement Rate</div></div>
+        <div class="dash-metric"><div class="dm-num">4.2K</div><div class="dm-lbl">Impact Hours</div></div>
+      </div>
+      <div class="bar-chart">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        <div class="bar"></div><div class="bar"></div><div class="bar active-bar"></div>
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      </div>
+      <p style="color:#374151;font-size:12px;margin-top:8px;">Monthly innovation output trend</p>
+      <div style="text-align:center;margin-top:28px;">
+        <a href="#contact" class="btn btn-primary">Book a Demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ABOUT ════════════════════════════════ -->
+<section id="about" class="section section--black">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;">
+      <div class="fade-up">
+        <span class="pill">Our Story</span>
+        <h2 style="margin:20px 0;">Born from a Belief <span style="color:#4B5563;">Beyond Classrooms</span></h2>
+        <p style="color:#6B7280;line-height:1.8;margin-bottom:16px;">Born from the belief that education must extend beyond classrooms, InUnity began as a movement to enable students to solve real-world problems.</p>
+        <p style="color:#6B7280;line-height:1.8;margin-bottom:28px;">Today, we are building 100 regional innovation clusters across India — creating structured pathways for institutions and industries to collaborate in developing purpose-driven youth leaders.</p>
+
+        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:32px;">
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="width:3px;border-radius:99px;background:#F97316;margin-top:5px;flex-shrink:0;height:40px;"></div>
+            <p style="font-size:14px;color:#E5E7EB;line-height:1.6;"><strong>Mission:</strong> Unlock entrepreneurial intent in every student and create measurable community impact through innovation ecosystems.</p>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="width:3px;border-radius:99px;background:#F97316;margin-top:5px;flex-shrink:0;height:40px;"></div>
+            <p style="font-size:14px;color:#E5E7EB;line-height:1.6;"><strong>Vision:</strong> Build India's largest network of regional innovation clusters — driving ground-up economic and social transformation.</p>
+          </div>
+        </div>
+        <a href="#contact" class="btn btn-primary">Join the Movement</a>
+      </div>
+
+      <!-- Stats panel -->
+      <div class="card fade-up" style="padding:36px;">
+        <h3 style="font-size:18px;margin-bottom:24px;">The Movement So Far</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div style="background:#000;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:20px;">
+            <div style="font-size:2rem;font-weight:900;color:#F97316;">30,000+</div>
+            <div style="color:#6B7280;font-size:13px;margin-top:4px;">Students Engaged</div>
+          </div>
+          <div style="background:#000;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:20px;">
+            <div style="font-size:2rem;font-weight:900;color:#F97316;">50+</div>
+            <div style="color:#6B7280;font-size:13px;margin-top:4px;">Institutions Onboarded</div>
+          </div>
+          <div style="background:#000;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:20px;">
+            <div style="font-size:2rem;font-weight:900;color:#F97316;">120+</div>
+            <div style="color:#6B7280;font-size:13px;margin-top:4px;">Innovation Projects</div>
+          </div>
+          <div style="background:#000;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:20px;">
+            <div style="font-size:2rem;font-weight:900;color:#F97316;">15</div>
+            <div style="color:#6B7280;font-size:13px;margin-top:4px;">Regional Collaborations</div>
+          </div>
+        </div>
+        <div style="margin-top:20px;padding:16px;background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.2);border-radius:12px;">
+          <p style="color:#FB923C;font-size:13px;line-height:1.6;">📍 Based in Mangalore, Karnataka — Karnataka's first student-oriented social innovation movement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TEAM ══════════════════════════════════ -->
+<section id="team" class="section section--dark">
+  <div class="container">
+    <div class="section-title fade-up">
+      <span class="pill">Our Team</span>
+      <h2>The People Behind <span class="gray">InUnity</span></h2>
+      <p>A passionate team of educators, technologists, and community builders driving India's innovation revolution.</p>
+    </div>
+    <div id="team-grid" class="team-grid">
+      <!-- Loaded dynamically -->
+      <div class="card" style="height:340px;opacity:.2;animation:pulse 1.5s infinite;border-radius:20px;"></div>
+      <div class="card" style="height:340px;opacity:.2;animation:pulse 1.5s infinite .1s;border-radius:20px;"></div>
+      <div class="card" style="height:340px;opacity:.2;animation:pulse 1.5s infinite .2s;border-radius:20px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TESTIMONIALS ═════════════════════════ -->
+<section class="section section--black">
+  <div class="container">
+    <div class="section-title fade-up">
+      <span class="pill">Testimonials</span>
+      <h2>Shared by Partners, <span class="gray">Students & Communities</span></h2>
+    </div>
+    <div id="testimonials-grid" class="testimonials-grid">
+      <!-- Loaded dynamically -->
+      <div class="card" style="height:240px;opacity:.2;animation:pulse 1.5s infinite;"></div>
+      <div class="card" style="height:240px;opacity:.2;animation:pulse 1.5s infinite .1s;"></div>
+      <div class="card" style="height:240px;opacity:.2;animation:pulse 1.5s infinite .2s;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA BANNER ═══════════════════════════ -->
+<section class="section section--dark">
+  <div class="container">
+    <div style="background:linear-gradient(135deg,rgba(249,115,22,.12) 0%,#111 50%,#0d0d0d 100%);border:1px solid rgba(249,115,22,.25);border-radius:28px;padding:80px 48px;text-align:center;position:relative;overflow:hidden;" class="fade-up">
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(249,115,22,.08) 0%,transparent 70%);pointer-events:none;"></div>
+      <div style="position:relative;z-index:1;">
+        <span class="pill">Join the Movement</span>
+        <h2 style="margin:20px 0;font-size:clamp(2rem,4vw,3rem);">Join the Innovation-Led<br/>Campus Movement</h2>
+        <p style="color:#6B7280;max-width:520px;margin:0 auto 36px;font-size:16px;line-height:1.7;">Be part of Karnataka's first student-oriented social innovation movement — equipping youth to solve real-world challenges.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+          <a href="#contact" class="btn btn-primary">Collaborate With Us</a>
+          <a href="#contact" class="btn btn-outline">Schedule a Call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CONTACT ═══════════════════════════════ -->
+<section id="contact" class="section section--black">
+  <div class="container">
+    <div class="section-title fade-up">
+      <span class="pill">Contact Us</span>
+      <h2>Let's Build Your Region's <span class="gray">Innovation Story</span></h2>
+    </div>
+    <div class="contact-grid">
+      <!-- Info -->
+      <div class="fade-up">
+        <p style="color:#6B7280;line-height:1.8;margin-bottom:36px;">Whether you're a corporate, institution, accelerator, or regional stakeholder — there's a place for you in the InUnity ecosystem.</p>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <h5>Office</h5>
+              <p>InUnity, Mangalore, Karnataka, India</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <h5>Email</h5>
+              <a href="mailto:hello@inunity.in">hello@inunity.in</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div style="margin-top:40px;background:#111;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:28px;">
+          <h4 style="font-size:16px;margin-bottom:8px;">Stay Updated</h4>
+          <p style="color:#6B7280;font-size:13px;margin-bottom:16px;">Get the latest from India's innovation cluster movement.</p>
+          <form id="newsletter-form" style="display:flex;gap:10px;">
+            <input type="email" placeholder="your@email.com" required style="flex:1;background:#000;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;color:#fff;font-size:13px;outline:none;"/>
+            <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Contact form -->
+      <div class="card fade-up" style="padding:36px;">
+        <h3 style="font-size:18px;margin-bottom:24px;">Send Us a Message</h3>
+        <form id="contact-form">
+          <div class="form-field">
+            <label>Name *</label>
+            <input type="text" name="name" placeholder="Your full name" required/>
+          </div>
+          <div class="form-field">
+            <label>Organization</label>
+            <input type="text" name="organization" placeholder="Company / Institution"/>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="form-field">
+              <label>Type</label>
+              <select name="type">
+                <option value="">Select type</option>
+                <option>Corporate</option>
+                <option>Institution</option>
+                <option>Accelerator</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Phone</label>
+              <input type="tel" name="phone" placeholder="+91 98765 43210"/>
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Email *</label>
+            <input type="email" name="email" placeholder="your@email.com" required/>
+          </div>
+          <div class="form-field">
+            <label>Message *</label>
+            <textarea name="message" placeholder="Tell us about your goals and how you'd like to partner with InUnity…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ════════════════════════════════ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div class="footer-brand">
+        <a href="/" class="nav-logo" style="margin-bottom:0;">
+          <div class="logo-box">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          InUnity
+        </a>
+        <p>We believe innovation should be accessible, community-driven, and a part of every student's journey. Building India's next billion through regional innovation clusters.</p>
+        <div class="social-links">
+          <a href="#" title="LinkedIn">in</a>
+          <a href="#" title="Instagram">✦</a>
+          <a href="#" title="YouTube">▶</a>
+          <a href="#" title="X">𝕏</a>
+        </div>
+      </div>
+      <!-- Navigate -->
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="#about">About Us</a>
+        <a href="#offerings">Offerings</a>
+        <a href="#cluster">Cluster Innovation</a>
+        <a href="#inpulse">Inpulse</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <!-- Programs -->
+      <div class="footer-col">
+        <h4>Programs</h4>
+        <a href="#cluster">Adopt a Region</a>
+        <a href="#contact">CSR Partnerships</a>
+        <a href="#contact">Institutional Tie-ups</a>
+        <a href="#inpulse">Book Inpulse Demo</a>
+        <a href="#contact">Accelerator Connect</a>
+      </div>
+      <!-- Contact -->
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <a href="mailto:hello@inunity.in">hello@inunity.in</a>
+        <a href="#">Mangalore, Karnataka</a>
+        <a href="/admin.html" style="color:#374151;font-size:12px;margin-top:16px;">Admin →</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 InUnity. All Rights Reserved.</p>
+      <div style="display:flex;gap:24px;">
+        <a href="#" style="font-size:13px;color:#374151;">Privacy Policy</a>
+        <a href="#" style="font-size:13px;color:#374151;">Terms of Service</a>
+        <a href="#" style="font-size:13px;color:#374151;">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

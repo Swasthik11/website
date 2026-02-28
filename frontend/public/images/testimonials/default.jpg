@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#111"/>
+  <rect x="0" y="99" width="200" height="2" fill="#F97316" opacity="0.3"/>
+  <text x="100" y="84" font-family="Inter,Arial,sans-serif" font-size="14"
+        fill="#F97316" text-anchor="middle" font-weight="600">InUnity</text>
+  <text x="100" y="116" font-family="Inter,Arial,sans-serif" font-size="12"
+        fill="#6B7280" text-anchor="middle">Testimonial Default</text>
+  <text x="100" y="138" font-family="Inter,Arial,sans-serif" font-size="11"
+        fill="#374151" text-anchor="middle">Replace with real image (200×200px)</text>
+</svg>

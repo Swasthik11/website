@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InUnity — Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <style>
+    .admin-wrap { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; padding: 20px 24px; background: #111; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; }
+    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+    .admin-tab { padding: 10px 20px; border-radius: 10px; border: 1px solid rgba(255,255,255,.08); background: transparent; color: #6B7280; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; font-family: inherit; }
+    .admin-tab:hover { color: #fff; border-color: rgba(255,255,255,.15); }
+    .admin-tab.active { background: #F97316; color: #fff; border-color: #F97316; }
+    .tab-panel { display: none; }
+    .tab-panel:first-child { display: block; }
+    .admin-card { background: #111; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 28px; margin-bottom: 20px; }
+    .admin-card h3 { font-size: 18px; margin-bottom: 20px; }
+
+    /* Login screen */
+    #admin-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #080808; }
+    .login-box { background: #111; border: 1px solid rgba(255,255,255,.08); border-radius: 24px; padding: 48px; width: 100%; max-width: 420px; }
+    .login-box h2 { font-size: 28px; margin-bottom: 8px; }
+    .login-box p { color: #6B7280; font-size: 14px; margin-bottom: 32px; }
+    #login-error { color: #EF4444; font-size: 13px; margin-top: 12px; min-height: 18px; }
+
+    /* Upload form */
+    .upload-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .upload-form .full { grid-column: 1/-1; }
+    .file-input-wrap { position: relative; border: 2px dashed rgba(255,255,255,.1); border-radius: 12px; padding: 24px; text-align: center; cursor: pointer; transition: border-color .2s; }
+    .file-input-wrap:hover { border-color: rgba(249,115,22,.4); }
+    .file-input-wrap input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .file-input-wrap p { color: #6B7280; font-size: 13px; }
+    .file-input-wrap span { color: #F97316; font-size: 13px; font-weight: 600; }
+
+    /* Dashboard stats row */
+    .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+    @media (max-width: 768px) { .admin-stats { grid-template-columns: repeat(2, 1fr); } }
+    .admin-stat { background: #000; border: 1px solid rgba(255,255,255,.06); border-radius: 14px; padding: 20px; text-align: center; }
+    .admin-stat .n { font-size: 2rem; font-weight: 900; color: #F97316; }
+    .admin-stat .l { font-size: 12px; color: #6B7280; margin-top: 4px; }
+  </style>
+</head>
+<body>
+<div id="toast"></div>
+
+<!-- ══════ LOGIN PAGE ══════════════════════════ -->
+<div id="admin-login">
+  <div class="login-box">
+    <a href="/" style="display:flex;align-items:center;gap:10px;margin-bottom:32px;text-decoration:none;">
+      <div style="width:34px;height:34px;background:#F97316;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:#fff;"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <span style="font-size:20px;font-weight:800;color:#fff;">InUnity</span>
+    </a>
+    <h2>Admin Login</h2>
+    <p>Sign in to manage your InUnity dashboard.</p>
+    <form id="login-form">
+      <div class="form-field">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="admin@inunity.in" required value="admin@inunity.in"/>
+      </div>
+      <div class="form-field">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="••••••••" required value="Admin@1234"/>
+      </div>
+      <div id="login-error"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:20px;">Sign In →</button>
+    </form>
+  </div>
+</div>
+
+<!-- ══════ DASHBOARD ═══════════════════════════ -->
+<div id="admin-dashboard" style="display:none;min-height:100vh;background:#080808;padding-top:24px;">
+  <div class="admin-wrap">
+
+    <!-- Header -->
+    <div class="admin-header">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="/" style="display:flex;align-items:center;gap:8px;text-decoration:none;">
+          <div style="width:30px;height:30px;background:#F97316;border-radius:8px;display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#fff;"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <span style="font-size:16px;font-weight:800;">InUnity</span>
+        </a>
+        <span style="color:#374151;">/</span>
+        <span style="color:#9CA3AF;font-size:14px;">Admin Dashboard</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div style="font-size:14px;color:#9CA3AF;">Welcome, <strong id="admin-name" style="color:#fff;">Admin</strong></div>
+        <a href="/" class="btn btn-outline btn-sm">View Site ↗</a>
+        <button id="logout-btn" class="btn btn-sm" style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#EF4444;">Logout</button>
+      </div>
+    </div>
+
+    <!-- Quick stats -->
+    <div class="admin-stats">
+      <div class="admin-stat"><div class="n">30K+</div><div class="l">Students</div></div>
+      <div class="admin-stat"><div class="n">50+</div><div class="l">Institutions</div></div>
+      <div class="admin-stat"><div class="n">120+</div><div class="l">Projects</div></div>
+      <div class="admin-stat"><div class="n">6</div><div class="l">Active Clusters</div></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="contacts">📬 Contact Messages</button>
+      <button class="admin-tab" data-tab="clusters">🗺️ Clusters</button>
+      <button class="admin-tab" data-tab="testimonials">💬 Testimonials</button>
+      <button class="admin-tab" data-tab="team">👥 Team</button>
+      <button class="admin-tab" data-tab="newsletter">📧 Newsletter</button>
+      <button class="admin-tab" data-tab="add-cluster">➕ Add Cluster</button>
+      <button class="admin-tab" data-tab="add-testimonial">➕ Add Testimonial</button>
+      <button class="admin-tab" data-tab="add-team">➕ Add Team Member</button>
+    </div>
+
+    <!-- ── TAB: Contact Messages ── -->
+    <div class="tab-panel" id="tab-contacts">
+      <div class="admin-card">
+        <h3>📬 Contact Form Submissions</h3>
+        <div id="contacts-list"><p style="color:#6B7280;">Loading…</p></div>
+      </div>
+    </div>
+
+    <!-- ── TAB: Clusters ── -->
+    <div class="tab-panel" id="tab-clusters">
+      <div class="admin-card">
+        <h3>🗺️ Innovation Clusters</h3>
+        <div id="clusters-list"><p style="color:#6B7280;">Loading…</p></div>
+      </div>
+    </div>
+
+    <!-- ── TAB: Testimonials ── -->
+    <div class="tab-panel" id="tab-testimonials">
+      <div class="admin-card">
+        <h3>💬 Testimonials</h3>
+        <div id="testimonials-list"><p style="color:#6B7280;">Loading…</p></div>
+      </div>
+    </div>
+
+    <!-- ── TAB: Team ── -->
+    <div class="tab-panel" id="tab-team">
+      <div class="admin-card">
+        <h3>👥 Team Members</h3>
+        <div id="team-list"><p style="color:#6B7280;">Loading…</p></div>
+      </div>
+    </div>
+
+    <!-- ── TAB: Newsletter ── -->
+    <div class="tab-panel" id="tab-newsletter">
+      <div class="admin-card">
+        <h3>📧 Newsletter Subscribers</h3>
+        <div id="subscribers-list"><p style="color:#6B7280;">Loading…</p></div>
+      </div>
+    </div>
+
+    <!-- ── TAB: Add Cluster ── -->
+    <div class="tab-panel" id="tab-add-cluster">
+      <div class="admin-card">
+        <h3>➕ Add New Cluster / Region</h3>
+        <form id="add-cluster-form" enctype="multipart/form-data">
+          <div class="upload-form">
+            <div class="form-field">
+              <label>Region Name *</label>
+              <input type="text" name="regionName" placeholder="e.g. Mysuru" required/>
+            </div>
+            <div class="form-field">
+              <label>State *</label>
+              <input type="text" name="state" placeholder="e.g. Karnataka" required/>
+            </div>
+            <div class="form-field">
+              <label>Institutions</label>
+              <input type="number" name="institutions" placeholder="0" min="0"/>
+            </div>
+            <div class="form-field">
+              <label>Students</label>
+              <input type="number" name="students" placeholder="0" min="0"/>
+            </div>
+            <div class="form-field">
+              <label>Projects</label>
+              <input type="number" name="projects" placeholder="0" min="0"/>
+            </div>
+            <div class="form-field">
+              <label>Status</label>
+              <select name="status">
+                <option value="active">Active</option>
+                <option value="planned">Planned</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label>Description</label>
+              <textarea name="description" placeholder="Short description of the cluster…"></textarea>
+            </div>
+            <div class="full">
+              <label style="display:block;font-size:13px;color:#6B7280;margin-bottom:8px;font-weight:500;">Cluster Image</label>
+              <div class="file-input-wrap">
+                <input type="file" name="image" accept="image/*" id="cluster-img"/>
+                <p>📷 <span>Click to upload</span> or drag & drop</p>
+                <p style="margin-top:4px;">PNG, JPG, WEBP up to 5MB</p>
+              </div>
+              <p id="cluster-img-name" style="color:#F97316;font-size:12px;margin-top:8px;"></p>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:24px;">Save Cluster</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ── TAB: Add Testimonial ── -->
+    <div class="tab-panel" id="tab-add-testimonial">
+      <div class="admin-card">
+        <h3>➕ Add New Testimonial</h3>
+        <form id="add-testimonial-form" enctype="multipart/form-data">
+          <div class="upload-form">
+            <div class="form-field">
+              <label>Name *</label>
+              <input type="text" name="name" placeholder="Full name" required/>
+            </div>
+            <div class="form-field">
+              <label>Role *</label>
+              <input type="text" name="role" placeholder="e.g. CSR Head" required/>
+            </div>
+            <div class="form-field">
+              <label>Organization</label>
+              <input type="text" name="organization" placeholder="Company / Institution"/>
+            </div>
+            <div class="form-field">
+              <label>Rating (1–5)</label>
+              <select name="rating">
+                <option value="5">⭐⭐⭐⭐⭐ 5</option>
+                <option value="4">⭐⭐⭐⭐ 4</option>
+                <option value="3">⭐⭐⭐ 3</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label>Quote *</label>
+              <textarea name="quote" placeholder="Their testimonial…" required></textarea>
+            </div>
+            <div class="full">
+              <label style="display:block;font-size:13px;color:#6B7280;margin-bottom:8px;font-weight:500;">Photo (optional)</label>
+              <div class="file-input-wrap">
+                <input type="file" name="image" accept="image/*"/>
+                <p>📷 <span>Click to upload</span></p>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:24px;">Save Testimonial</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ── TAB: Add Team Member ── -->
+    <div class="tab-panel" id="tab-add-team">
+      <div class="admin-card">
+        <h3>➕ Add Team Member</h3>
+        <form id="add-team-form" enctype="multipart/form-data">
+          <div class="upload-form">
+            <div class="form-field">
+              <label>Name *</label>
+              <input type="text" name="name" placeholder="Full name" required/>
+            </div>
+            <div class="form-field">
+              <label>Role *</label>
+              <input type="text" name="role" placeholder="e.g. Co-Founder" required/>
+            </div>
+            <div class="form-field">
+              <label>LinkedIn URL</label>
+              <input type="url" name="linkedin" placeholder="https://linkedin.com/in/…"/>
+            </div>
+            <div class="form-field">
+              <label>Twitter / X URL</label>
+              <input type="url" name="twitter" placeholder="https://x.com/…"/>
+            </div>
+            <div class="form-field">
+              <label>Order (display rank)</label>
+              <input type="number" name="order" placeholder="1" min="1"/>
+            </div>
+            <div class="form-field"><!-- spacer --></div>
+            <div class="form-field full">
+              <label>Bio</label>
+              <textarea name="bio" placeholder="Short biography…"></textarea>
+            </div>
+            <div class="full">
+              <label style="display:block;font-size:13px;color:#6B7280;margin-bottom:8px;font-weight:500;">Profile Photo</label>
+              <div class="file-input-wrap">
+                <input type="file" name="image" accept="image/*"/>
+                <p>📷 <span>Click to upload</span></p>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:24px;">Save Team Member</button>
+        </form>
+      </div>
+    </div>
+
+  </div><!-- /admin-wrap -->
+</div><!-- /admin-dashboard -->
+
+<script src="/js/app.js"></script>
+<script>
+/* ── Admin form submissions (multipart) ── */
+document.addEventListener('DOMContentLoaded', () => {
+  Admin.init();
+
+  // Show filename on image select
+  document.querySelectorAll('input[type=file]').forEach(inp => {
+    inp.addEventListener('change', () => {
+      const lbl = inp.parentElement.nextElementSibling;
+      if (lbl && inp.files[0]) lbl.textContent = '✅ ' + inp.files[0].name;
+    });
+  });
+
+  // Add Cluster
+  bindMultipartForm('add-cluster-form', '/cluster', 'Cluster added!');
+  // Add Testimonial
+  bindMultipartForm('add-testimonial-form', '/testimonials', 'Testimonial added!');
+  // Add Team
+  bindMultipartForm('add-team-form', '/team', 'Team member added!');
+
+  function bindMultipartForm(formId, endpoint, successMsg) {
+    const form = document.getElementById(formId);
+    if (!form) return;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn  = form.querySelector('button[type=submit]');
+      const orig = btn.textContent;
+      btn.innerHTML = '<span class="spinner"></span> Saving…';
+      btn.disabled  = true;
+
+      const fd  = new FormData(form);
+      const token = localStorage.getItem('iu_token');
+      try {
+        const res = await fetch(`http://localhost:5000/api${endpoint}`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` },
+          body: fd,
+        });
+        const data = await res.json();
+        if (data.success) { showToast(successMsg, 'success'); form.reset(); }
+        else showToast(data.message || 'Error', 'error');
+      } catch (err) {
+        showToast('Network error', 'error');
+      }
+      btn.textContent = orig;
+      btn.disabled    = false;
+    });
+  }
+});
+</script>
+</body>
+</html>
